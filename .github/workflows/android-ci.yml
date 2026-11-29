@@ -412,7 +412,9 @@ jobs:
           ram-size: 4096M
           heap-size: 512M
           disable-animations: true
-          disable-spellchecker: true
+          # The ATD image intermittently drops the Settings service during boot;
+          # the runner's optional spell-checker toggle then aborts before our script starts.
+          disable-spellchecker: false
           script: bash .github/scripts/android-emulator-smoke.sh
 
       - name: Upload emulator screenshots and logs
